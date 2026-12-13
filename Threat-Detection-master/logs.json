@@ -1,0 +1,62 @@
+[
+  {
+    "timestamp": "2026-12-05 22:25:39",
+    "source_ip": "14.102.231.203",
+    "destination_ip": "192.168.1.7",
+    "protocol": "TCP",
+    "payload_len": 1304,
+    "event_type": "Normal Traffic",
+    "severity": "Low",
+    "description": "Normal traffic",
+    "action": "ALLOW",
+    "status": "SAFE"
+  },
+  {
+    "timestamp": "2026-12-05 22:25:39",
+    "source_ip": "14.102.231.203",
+    "destination_ip": "192.168.1.7",
+    "protocol": "TCP",
+    "payload_len": 1304,
+    "event_type": "Normal Traffic",
+    "severity": "Low",
+    "description": "Normal traffic",
+    "action": "ALLOW",
+    "status": "SAFE"
+  },
+  {
+    "timestamp": "2026-12-05 22:25:39",
+    "source_ip": "14.102.231.203",
+    "destination_ip": "192.168.1.7",
+    "protocol": "TCP",
+    "payload_len": 146,
+    "event_type": "Normal Traffic",
+    "severity": "Low",
+    "description": "Normal traffic",
+    "action": "ALLOW",
+    "status": "SAFE"
+  },
+  {
+    "timestamp": "2026-12-05 22:25:39",
+    "source_ip": "192.168.1.7",
+    "destination_ip": "14.102.231.203",
+    "protocol": "TCP",
+    "payload_len": 66,
+    "event_type": "Normal Traffic",
+    "severity": "Low",
+    "description": "Normal traffic",
+    "action": "ALLOW",
+    "status": "SAFE"
+  },
+  {
+    "timestamp": "2026-12-05 22:25:39",
+    "source_ip": "14.102.231.203",
+    "destination_ip": "192.168.1.7",
+    "protocol": "TCP",
+    "payload_len": 1304,
+    "event_type": "Normal Traffic",
+    "severity": "Low",
+    "description": "Normal traffic",
+    "action": "ALLOW",
+    "status": "SAFE"
+  }
+]

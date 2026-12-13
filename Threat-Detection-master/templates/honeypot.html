@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Honeypot Logs – Financial Network Security</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+
+    <!-- Standard Unified Navigation -->
+    <nav>
+      <ul>
+        <li><a href="/">📊 Dashboard</a></li>
+        <li><a href="/topology">🌐 Topology</a></li>
+        <li><a href="/traffic">📡 Traffic</a></li>
+        <li><a href="/threats">🚨 Threats</a></li>
+        <li><a href="/rules">⚙️ Rules</a></li>
+        <li><a href="/routing">🛣️ Secure Routing</a></li>
+        <li><a href="/honeypot" class="active">🐝 Honeypot</a></li>
+        <li><a href="/logs">📝 Logs</a></li>
+      </ul>
+    </nav>
+
+    <header>
+      <h1>🐝 Honeypot Trap Logs</h1>
+      <p>Captured attacker interactions and probes on isolated fake services (Port 8000 / 9999).</p>
+    </header>
+
+    <section class="card">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+        <h2>🍯 Honeypot Capture Events</h2>
+        <div>
+          <button onclick="exportHoneypot('csv')">📁 Export CSV</button>
+          <button onclick="exportHoneypot('json')">🗂️ Export JSON</button>
+        </div>
+      </div>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Timestamp</th>
+              <th>Attacker IP</th>
+              <th>Decoy Service</th>
+              <th>Captured Payload / Request</th>
+            </tr>
+          </thead>
+          <tbody id="honeypot-table-body">
+            <tr><td colspan="4">Loading honeypot events...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    async function loadHoneypotLogs() {
+      try {
+        const res = await fetch("/api/honeypot", { cache: "no-store" });
+        const logs = await res.json();
+        const tbody = document.getElementById("honeypot-table-body");
+        tbody.innerHTML = "";
+
+        if (!logs || logs.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="4">No honeypot interactions captured yet.</td></tr>';
+          return;
+        }
+
+        logs.slice().reverse().forEach(log => {
+          const row = document.createElement("tr");
+          row.innerHTML = `
+            <td>${log.timestamp || '-'}</td>
+            <td><strong style="color: var(--danger-color);">${log.attacker_ip || '-'}</strong></td>
+            <td><span class="alert-tag">${log.service || 'HTTP/FakeBank'}</span></td>
+            <td><pre style="white-space:pre-wrap; margin:0; font-family:monospace; font-size:0.85rem;">${log.request || '-'}</pre></td>
+          `;
+          tbody.appendChild(row);
+        });
+      } catch (err) {
+        console.error("Failed to load honeypot logs:", err);
+      }
+    }
+
+    function exportHoneypot(format) {
+      window.open(`/export/honeypot.${format}`, '_blank');
+    }
+
+    loadHoneypotLogs();
+    setInterval(loadHoneypotLogs, 10000);
+  </script>
+</body>
+</html>

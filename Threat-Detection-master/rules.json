@@ -1,0 +1,16 @@
+[
+  {
+    "id": 1,
+    "src": "192.168.0.24",
+    "dst": "",
+    "protocol": "",
+    "severity": "Low",
+    "description": "Monitored host IP"
+  },
+  {
+    "id": 2,
+    "pattern": "10.0.0.99",
+    "severity": "High",
+    "description": "Quarantine test bot"
+  }
+]

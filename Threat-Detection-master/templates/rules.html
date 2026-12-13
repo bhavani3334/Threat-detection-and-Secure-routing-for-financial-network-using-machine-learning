@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Rules – Financial Network Security</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+  <div class="container">
+
+    <!-- Navigation Bar -->
+    <nav>
+      <ul>
+        <li><a href="/">📊 Dashboard</a></li>
+        <li><a href="/topology">🌐 Topology</a></li>
+        <li><a href="/traffic">📡 Traffic</a></li>
+        <li><a href="/threats">🚨 Threats</a></li>
+        <li><a href="/rules" class="active">⚙️ Rules</a></li>
+        <li><a href="/routing">🛣️ Secure Routing</a></li>
+        <li><a href="/honeypot">🐝 Honeypot</a></li>
+        <li><a href="/logs">📝 Logs</a></li>
+      </ul>
+    </nav>
+
+    <!-- Header -->
+    <header>
+      <h1>⚙️ Rule Management</h1>
+      <p>Create, update, or delete rules for monitoring suspicious activities.</p>
+    </header>
+
+    <!-- Add New Rule -->
+    <section class="card">
+      <h2>➕ Add New Rule</h2>
+
+      <form action="/add-rule" method="post" class="form-row">
+
+        <input
+          type="text"
+          name="pattern"
+          placeholder="IP or Pattern (e.g., 10.0.0.5)"
+          required
+        >
+
+        <select name="severity">
+          <option value="Low">Low</option>
+          <option value="Medium" selected>Medium</option>
+          <option value="High">High</option>
+          <option value="Critical">Critical</option>
+        </select>
+
+        <input
+          type="text"
+          name="description"
+          placeholder="Description"
+          required
+        >
+
+        <button type="submit">Add Rule</button>
+
+      </form>
+    </section>
+
+    <!-- Existing Rules Table -->
+    <section class="card">
+      <h2>📋 Existing Rules</h2>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Pattern / Source IP</th>
+              <th>Severity</th>
+              <th>Description</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            {% for rule in rules %}
+            <tr>
+              <td>{{ rule.id }}</td>
+              <td>{{ rule.pattern }}</td>
+              <td>{{ rule.severity }}</td>
+              <td>{{ rule.description }}</td>
+
+              <td>
+                <form
+                  action="/delete-rule/{{ rule.id }}"
+                  method="post"
+                >
+                  <button type="submit" class="button-danger">
+                    Delete
+                  </button>
+                </form>
+              </td>
+            </tr>
+
+            {% else %}
+            <tr>
+              <td colspan="5">No rules defined yet.</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+
+        </table>
+      </div>
+    </section>
+
+  </div>
+</body>
+</html>
